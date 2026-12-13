@@ -460,7 +460,7 @@
   <div id="bgLayer" class="bg-image-layer hidden"></div>
   <div id="bgOverlay" class="bg-overlay-layer hidden"></div>
 
-  <!-- 1) Configuration (PIN is stored ONLY as a SHA-256 hash — never plaintext) -->
+  <!-- 1) Configuration (PIN is stored ONLY as a SHA-256 hash — private links encoded) -->
   <script id="app-config" type="application/json">
   {
   "pinHash": "",
@@ -474,11 +474,11 @@
   "photoData": "",
   "photoFallbackFile": "",
   "waEncoded": "MjEzNzcwMjI3OTA0",
+  "ghEncoded": "aHR0cHM6Ly9naXRodWIuY29tL2Fla3ppb3U4Mw==",
   "telegramUrl": "https://t.me/ahmed_aek_froid",
   "telegramGroupUrl": "https://t.me/+RRitBFarfsYzZTA0",
   "facebookUrl": "https://www.facebook.com/share/1CXL46XbCJ/?mibextid=wwXIfr",
   "youtubeUrl": "https://youtube.com/channel/UCsNe-rfeiEVMgi4BY0CTPlA?si=dh_gOTSdhmnC_RCq",
-  "githubProfile": "https://github.com/aekziou83",
   "showStats": true,
   "enableDownloadAll": true,
   "downloadAllPackUrl": "",
@@ -503,7 +503,7 @@
 }
   </script>
 
-  <!-- 2) Catalog Items -->
+  <!-- 2) Catalog Items (Public — no GitHub account or source repository links) -->
   <script id="app-items" type="application/json">
   [
   {
@@ -555,11 +555,11 @@
       "iOS / Web"
     ],
     "primaryLabel": {
-      "ar": "تحميل من GitHub",
-      "fr": "Télécharger (GitHub)",
-      "en": "Download on GitHub"
+      "ar": "تحميل التطبيق (تيليغرام)",
+      "fr": "Télécharger (Telegram)",
+      "en": "Download (Telegram)"
     },
-    "primaryUrl": "https://github.com/aekziou83/CryoCalc-Pro-Releases/releases",
+    "primaryUrl": "https://t.me/ahmed_aek_froid",
     "secondaryLabel": {
       "ar": "نسخة الويب",
       "fr": "Version Web",
@@ -644,17 +644,11 @@
       "Superheat"
     ],
     "primaryLabel": {
-      "ar": "تحميل من GitHub",
-      "fr": "Télécharger (GitHub)",
-      "en": "Download on GitHub"
+      "ar": "تحميل التطبيق (تيليغرام)",
+      "fr": "Télécharger (Telegram)",
+      "en": "Download (Telegram)"
     },
-    "primaryUrl": "https://github.com/aekziou83/havc-zinnour-pro/releases",
-    "secondaryLabel": {
-      "ar": "المستودع",
-      "fr": "Dépôt GitHub",
-      "en": "Repository"
-    },
-    "secondaryUrl": "https://github.com/aekziou83/havc-zinnour-pro"
+    "primaryUrl": "https://t.me/ahmed_aek_froid"
   },
   {
     "id": "app-faults",
@@ -676,11 +670,11 @@
       "AR / FR / EN"
     ],
     "primaryLabel": {
-      "ar": "تحميل من GitHub",
-      "fr": "Télécharger (GitHub)",
-      "en": "Download on GitHub"
+      "ar": "تحميل التطبيق (تيليغرام)",
+      "fr": "Télécharger (Telegram)",
+      "en": "Download (Telegram)"
     },
-    "primaryUrl": "https://github.com/aekziou83?tab=repositories"
+    "primaryUrl": "https://t.me/ahmed_aek_froid"
   },
   {
     "id": "sch-nfc",
@@ -851,14 +845,13 @@
       <div>
         <div class="hero-eyebrow" data-i18n="heroEyebrow">البوابة الهندسية والمكتبة التقنية</div>
         <h1 data-i18n="heroTitle">المهندس أحمد زينور — تطبيقات التبريد، المخططات الكهربائية، والدروس التقنية</h1>
-        <p class="hero-bio" data-i18n="heroBio">البوابة الرسمية لتحميل التطبيقات الهندسية عبر GitHub (CryoZin PRO و Capillary Tube Sizer Pro)، ومشاهدة الشروحات التطبيقية، وتصفح مخططات خزانات الكهرباء (NF C 15-100 و Siemens LOGO!) والكتب التقنية PDF.</p>
+        <p class="hero-bio" data-i18n="heroBio">البوابة الرسمية لتحميل التطبيقات الهندسية (CryoZin PRO و Capillary Tube Sizer Pro)، ومشاهدة الشروحات التطبيقية، وتصفح مخططات خزانات الكهرباء (NF C 15-100 و Siemens LOGO!) والكتب التقنية PDF.</p>
         <div class="action-row">
           <button id="btnWa" class="btn btn-primary" type="button"></button>
           <a id="btnTg" class="btn" href="https://t.me/ahmed_aek_froid" target="_blank" rel="noopener noreferrer"></a>
           <a id="btnTgGroup" class="btn" href="https://t.me/+RRitBFarfsYzZTA0" target="_blank" rel="noopener noreferrer"></a>
           <a id="btnYt" class="btn" href="https://youtube.com/channel/UCsNe-rfeiEVMgi4BY0CTPlA?si=dh_gOTSdhmnC_RCq" target="_blank" rel="noopener noreferrer"></a>
           <a id="btnFb" class="btn" href="https://www.facebook.com/share/1CXL46XbCJ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"></a>
-          <a id="btnGh" class="btn" href="https://github.com/aekziou83" target="_blank" rel="noopener noreferrer"></a>
           <button id="sharePageBtn" class="btn" type="button"></button>
         </div>
       </div>
@@ -1065,6 +1058,19 @@
       </div>
 
       <div id="adminPanelView" class="hidden">
+        <!-- 0. Private Developer GitHub Access -->
+        <div class="adm-sec">
+          <h4 data-i18n="admGhHead">حساب GitHub الخاص بالمطور (مخفي عن الزوار)</h4>
+          <div class="field" style="margin-bottom:0;">
+            <label data-i18n="admGhLbl">رابط حساب GitHub (متاح داخل إعدادات المطور فقط)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="admGithubUrl" dir="ltr" style="flex:1; min-width:200px;" placeholder="https://github.com/...">
+              <a id="admGhLinkBtn" class="btn btn-sm btn-primary" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </div>
+          <p class="adm-note" data-i18n="admGhNote">تمت إزالة أيقونة وروابط GitHub من الواجهة العامة نهائياً؛ لا يمكن الوصول إلى هذا الزر إلا بعد فتح إعدادات المطور برمز PIN.</p>
+        </div>
+
         <!-- 1. Items & Files Manager -->
         <div class="adm-sec">
           <h4>
@@ -1095,7 +1101,7 @@
             <span data-i18n="admOptBulk">تفعيل خاصية «تحميل كل الملفات» للزوار</span>
           </label>
           <div class="field">
-            <label data-i18n="admBulkUrlLbl">رابط حزمة شاملة جاهزة (اختياري: ملف ZIP على GitHub أو Drive)</label>
+            <label data-i18n="admBulkUrlLbl">رابط حزمة شاملة جاهزة (اختياري: ملف ZIP على Drive أو Telegram)</label>
             <input type="text" id="admDownloadAllUrl" dir="ltr" placeholder="https://...">
           </div>
           <div class="field">
@@ -1212,7 +1218,7 @@
           <button class="btn btn-accent" id="admExportHtmlBtn" type="button" style="flex:1;" data-i18n="admExport">تصدير index.html النهائي للنشر</button>
           <button class="btn btn-ghost-danger" id="admResetBtn" type="button" data-i18n="admReset">إعادة الافتراضي</button>
         </div>
-        <p class="adm-note" data-i18n="admExportNote">بعد إنهاء التعديلات اضغط «تصدير index.html النهائي للنشر» ثم ارفع الملف إلى مستودع GitHub Pages.</p>
+        <p class="adm-note" data-i18n="admExportNote">بعد إنهاء التعديلات اضغط «تصدير index.html النهائي للنشر» ثم ارفع الملف إلى الاستضافة.</p>
       </div>
     </div>
   </div>
@@ -1256,7 +1262,7 @@
         </div>
         <div class="field">
           <label data-i18n="fTags">الوسوم (مفصولة بفاصلة)</label>
-          <input type="text" id="fTags" placeholder="NF C 15-100, PDF, GitHub">
+          <input type="text" id="fTags" placeholder="NF C 15-100, PDF, HVAC">
         </div>
       </div>
 
@@ -1315,7 +1321,7 @@
         send:     [["path",{d:"m22 2-7 20-4-9-9-4Z"}],["path",{d:"M22 2 11 13"}]],
         play:     [["polygon",{points:"6 3 20 12 6 21 6 3"}]],
         globe:    [["circle",{cx:12,cy:12,r:10}],["path",{d:"M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"}]],
-        code:     [["polyline",{points:"16 18 22 12 16 6"}],["polyline",{points:"8 6 2 12 8 18"}]],
+        github:   [["path",{d:"M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"}]],
         share:    [["circle",{cx:18,cy:5,r:3}],["circle",{cx:6,cy:12,r:3}],["circle",{cx:18,cy:19,r:3}],["line",{x1:8.59,y1:13.51,x2:15.42,y2:17.49}],["line",{x1:15.41,y1:6.51,x2:8.59,y2:10.49}]],
         users:    [["path",{d:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"}],["circle",{cx:9,cy:7,r:4}],["path",{d:"M23 21v-2a4 4 0 0 0-3-3.87"}],["path",{d:"M16 3.13a4 4 0 0 1 0 7.75"}]],
         activity: [["polyline",{points:"22 12 18 12 15 21 9 3 6 12 2 12"}]],
@@ -1346,6 +1352,7 @@
       }
 
       function setButtonWithIcon(el, iconName, text) {
+        if (!el) return;
         el.textContent = "";
         el.appendChild(makeSvg(iconName, "ico"));
         const sp = document.createElement("span");
@@ -1362,10 +1369,10 @@
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
       }
 
-      // ==================== STORAGE (CLEAN V10 — NO STALE PLAINTEXT PIN) ====================
-      const CFG_KEY   = "az_portal_cfg_v10";
-      const ITEMS_KEY = "az_portal_items_v10";
-      const FB_KEY    = "az_portal_feedback_v10";
+      // ==================== STORAGE (CLEAN V11 — NO PUBLIC GITHUB DATA) ====================
+      const CFG_KEY   = "az_portal_cfg_v11";
+      const ITEMS_KEY = "az_portal_items_v11";
+      const FB_KEY    = "az_portal_feedback_v11";
       const ADMIN_SES = "az_admin_unlocked_v2";
       const SUB_KEY   = "az_portal_subscribed_v1";
       const LOC_VIS   = "az_portal_local_visits_v1";
@@ -1385,7 +1392,8 @@
       }
 
       const rawCfg = loadJsonSafe(CFG_KEY, {});
-      delete rawCfg.pin; // Never allow plaintext PIN to re-enter config
+      delete rawCfg.pin;
+      delete rawCfg.githubProfile;
       const validPalettes = ["slate", "light", "industrial", "carbon", "brass"];
       if (rawCfg.palette && !validPalettes.includes(rawCfg.palette)) rawCfg.palette = "slate";
       const validBgs = ["clean", "grid", "dots", "mesh", "image"];
@@ -1393,6 +1401,15 @@
 
       let settings  = Object.assign({}, DEFAULT_SETTINGS, rawCfg);
       delete settings.pin;
+      delete settings.githubProfile;
+
+      // Preserve previously set PIN hash from v10 if present and v11 has none yet
+      if (!settings.pinHash) {
+        const prevV10 = loadJsonSafe("az_portal_cfg_v10", {});
+        if (prevV10 && typeof prevV10.pinHash === "string" && prevV10.pinHash) {
+          settings.pinHash = prevV10.pinHash;
+        }
+      }
       if (!settings.firebaseDbUrl && DEFAULT_SETTINGS.firebaseDbUrl) {
         settings.firebaseDbUrl = DEFAULT_SETTINGS.firebaseDbUrl;
       }
@@ -1429,8 +1446,12 @@
           btnPhotoAdd: "تغيير الصورة", btnPhotoDel: "حذف",
           heroEyebrow: "البوابة الهندسية والمكتبة التقنية",
           heroTitle: "المهندس أحمد زينور — تطبيقات التبريد، المخططات الكهربائية، والدروس التقنية",
-          heroBio: "البوابة الرسمية لتحميل التطبيقات الهندسية عبر GitHub (CryoZin PRO و Capillary Tube Sizer Pro)، ومشاهدة الشروحات التطبيقية، وتصفح مخططات خزانات الكهرباء (NF C 15-100 و Siemens LOGO!) والكتب التقنية PDF.",
-          wa: "واتساب", tg: "تيليغرام", tgChannel: "قناة تيليغرام", tgGroup: "مجموعة تيليغرام", fb: "فيسبوك", yt: "يوتيوب", gh: "GitHub", share: "مشاركة",
+          heroBio: "البوابة الرسمية لتحميل التطبيقات الهندسية (CryoZin PRO و Capillary Tube Sizer Pro)، ومشاهدة الشروحات التطبيقية، وتصفح مخططات خزانات الكهرباء (NF C 15-100 و Siemens LOGO!) والكتب التقنية PDF.",
+          wa: "واتساب", tg: "تيليغرام", tgChannel: "قناة تيليغرام", tgGroup: "مجموعة تيليغرام", fb: "فيسبوك", yt: "يوتيوب", share: "مشاركة",
+          ghOpen: "فتح GitHub",
+          admGhHead: "حساب GitHub الخاص بالمطور (مخفي عن الزوار)",
+          admGhLbl: "رابط حساب GitHub (متاح داخل إعدادات المطور فقط)",
+          admGhNote: "تمت إزالة أيقونة وروابط GitHub من الواجهة العامة نهائياً؛ لا يمكن الوصول إلى هذا الزر إلا بعد فتح إعدادات المطور برمز PIN.",
           stOnline: "المتواجدون الآن", stVisits: "مستخدمو البوابة", stSubs: "المشتركون", stItems: "الموارد المنشورة",
           btnSub: "اشترك", btnSubDone: "مشترك", subThanks: "تم تسجيل اشتراكك بنجاح.",
           tabAll: "الكل", tabApps: "التطبيقات الهندسية", tabVideos: "الفيديوهات التعليمية",
@@ -1457,7 +1478,7 @@
           moralHead: "التقييم والدعم المعنوي", moralPh: "كلمة تشجيع أو ملاحظة...",
           sendWa: "إرسال عبر واتساب", sendTg: "مشاركة عبر تيليغرام",
           footerTxt: "© 2026 المهندس أحمد زينور (Eng. Ahmed Zinnour) — جميع الحقوق محفوظة",
-          catLabel: { apps: "تطبيق GitHub", videos: "فيديو تعليمي", schematics: "مخطط هندسي", books: "مرجع PDF" },
+          catLabel: { apps: "تطبيق هندسي", videos: "فيديو تعليمي", schematics: "مخطط هندسي", books: "مرجع PDF" },
           editCard: "تعديل", deleteCard: "حذف", confirmTap: "تأكيد الحذف؟",
           empty: "لا توجد نتائج مطابقة للبحث.", copied: "تم النسخ.", thanks: "شكراً لتقييمك.",
           needConfig: "يرجى ضبط هذا الرابط في إعدادات المطور.",
@@ -1468,13 +1489,13 @@
           admPinSecNote: "يُحفظ رمز المطور مشفّراً بخوارزمية SHA-256 ولا يظهر كنص واضح في الكود.",
           pinMinLen: "يجب أن يتكون رمز المطور من 6 خانات على الأقل.",
           pinCreated: "تم تعيين رمز المطور وتشفيره بنجاح — صدّر index.html لتثبيته.",
-          httpsNeeded: "يرجى فتح الموقع عبر رابط HTTPS (GitHub Pages) لتشغيل التشفير الآمن.",
+          httpsNeeded: "يرجى فتح الموقع عبر رابط HTTPS لتشغيل التشفير الآمن.",
           admMgrHead: "إدارة وحذف الملفات والعناصر المنشورة", admMgrCountFmt: "الإجمالي: ",
           admMgrEmpty: "لا توجد عناصر في هذا القسم.",
           admMgrNote: "لحذف أي عنصر اضغط «حذف» مرتين للتأكيد، ثم اضغط «تصدير index.html» لتثبيت التغيير نهائياً.",
           admContentHead: "التحكم بتحميل الكل وروابط تيليغرام",
           admOptBulk: "تفعيل خاصية «تحميل كل الملفات» للزوار",
-          admBulkUrlLbl: "رابط حزمة شاملة جاهزة (اختياري: ملف ZIP على GitHub أو Drive)",
+          admBulkUrlLbl: "رابط حزمة شاملة جاهزة (اختياري: ملف ZIP على Drive أو Telegram)",
           admTgCheckLbl: "رابط قناة تيليغرام", admTgGroupLbl: "رابط مجموعة تيليغرام (اتركه فارغاً لإخفاء الزر)", btnTestTg: "فحص",
           admBgImgHead: "المظهر، صورة الخلفية، وصورة المطور",
           admPaletteLbl: "الهوية اللونية الافتراضية", admBgLbl: "نمط الخلفية",
@@ -1494,11 +1515,11 @@
           fbTestOk: "الاتصال ناجح — الزيارات: {v} | المشتركون: {s} | المتواجدون: {o}",
           fbTestErr: "فشل الاتصال (رمز {c}) — تأكد من مطابقة الرابط في تبويب Données ونشر قواعد Règles.",
           admSaveLocal: "حفظ المعاينة", admExport: "تصدير index.html النهائي للنشر", admReset: "إعادة الافتراضي",
-          admExportNote: "بعد إنهاء التعديلات اضغط «تصدير index.html النهائي للنشر» ثم ارفع الملف إلى مستودع GitHub Pages.",
+          admExportNote: "بعد إنهاء التعديلات اضغط «تصدير index.html النهائي للنشر» ثم ارفع الملف إلى الاستضافة.",
           pinWrong: "رمز الدخول غير صحيح.", photoSaved: "تم تحديث الصورة.", photoDeleted: "تم حذف الصورة.",
           bgSaved: "تم تحديث صورة الخلفية.", bgDeleted: "تم حذف صورة الخلفية.",
           storageFull: "تم التطبيق — اضغط تصدير index.html لحفظه نهائياً.",
-          savedLocal: "تم حفظ المعاينة.", exportedMsg: "تم تصدير index.html جاهزاً للرفع على GitHub.",
+          savedLocal: "تم حفظ المعاينة.", exportedMsg: "تم تصدير index.html بنجاح.",
           itemSaved: "تم حفظ العنصر.", itemDeleted: "تم حذف العنصر.",
           errNeedTitle: "يرجى إدخال العنوان.", errNeedLinkOrFile: "يرجى إدخال رابط أو اختيار ملف.",
           modalAddTitle: "إضافة / رفع عنصر جديد", modalEditTitle: "تعديل العنصر",
@@ -1509,7 +1530,7 @@
           fPickThumb: "صورة غلاف (اختياري)", fClearThumb: "إزالة الغلاف",
           fSecLbl: "نص زر إضافي (اختياري)", fSecUrl: "رابط الزر الإضافي",
           fSaveItem: "حفظ ونشر", fCancel: "إلغاء",
-          embeddedOk: "ملف مرفق: ", largeFileHint: "الملف أكبر من 2.5MB — تم تجهيز المسار files/ لرفعه في مستودع GitHub.", thumbOk: "تم إرفاق الغلاف."
+          embeddedOk: "ملف مرفق: ", largeFileHint: "الملف أكبر من 2.5MB — تم تجهيز المسار files/ لرفعه مع ملفات الموقع.", thumbOk: "تم إرفاق الغلاف."
         },
         fr: {
           brandName: "Ing. Ahmed Zinnour",
@@ -1526,8 +1547,12 @@
           btnPhotoAdd: "Changer la photo", btnPhotoDel: "Supprimer",
           heroEyebrow: "Portail Technique & Logiciels d'Ingénierie",
           heroTitle: "Ing. Ahmed Zinnour — Logiciels Froid, Schémas Électriques et Cours Techniques",
-          heroBio: "Portail officiel pour télécharger les applications sur GitHub (CryoZin PRO, Capillary Tube Sizer Pro), consulter les formations vidéo, les schémas NF C 15-100 / Siemens LOGO! et la bibliothèque PDF.",
-          wa: "WhatsApp", tg: "Telegram", tgChannel: "Chaîne Telegram", tgGroup: "Groupe Telegram", fb: "Facebook", yt: "YouTube", gh: "GitHub", share: "Partager",
+          heroBio: "Portail officiel pour télécharger les applications d'ingénierie (CryoZin PRO, Capillary Tube Sizer Pro), consulter les formations vidéo, les schémas NF C 15-100 / Siemens LOGO! et la bibliothèque PDF.",
+          wa: "WhatsApp", tg: "Telegram", tgChannel: "Chaîne Telegram", tgGroup: "Groupe Telegram", fb: "Facebook", yt: "YouTube", share: "Partager",
+          ghOpen: "Ouvrir GitHub",
+          admGhHead: "Compte GitHub Développeur (masqué aux visiteurs)",
+          admGhLbl: "Lien du compte GitHub (uniquement dans les paramètres développeur)",
+          admGhNote: "L'icône et les liens GitHub sont entièrement retirés de la page publique et accessibles uniquement ici après saisie du code PIN.",
           stOnline: "En ligne", stVisits: "Utilisateurs", stSubs: "Abonnés", stItems: "Ressources",
           btnSub: "S'abonner", btnSubDone: "Abonné", subThanks: "Abonnement enregistré.",
           tabAll: "Tout", tabApps: "Applications", tabVideos: "Vidéos & Cours", tabSchem: "Schémas & PLC", tabBooks: "Manuels PDF",
@@ -1552,7 +1577,7 @@
           moralHead: "Évaluation et encouragement", moralPh: "Laissez un message d'encouragement...",
           sendWa: "Envoyer via WhatsApp", sendTg: "Partager via Telegram",
           footerTxt: "© 2026 Ing. Ahmed Zinnour — Tous droits réservés",
-          catLabel: { apps: "App GitHub", videos: "Formation", schematics: "Schéma", books: "Manuel PDF" },
+          catLabel: { apps: "Application", videos: "Formation", schematics: "Schéma", books: "Manuel PDF" },
           editCard: "Modifier", deleteCard: "Supprimer", confirmTap: "Confirmer ?",
           empty: "Aucun résultat.", copied: "Copié.", thanks: "Merci pour votre évaluation.",
           needConfig: "Configurez ce lien dans les paramètres développeur.",
@@ -1563,7 +1588,7 @@
           admPinSecNote: "Le code PIN est haché en SHA-256 et n'apparaît jamais en clair dans le code.",
           pinMinLen: "Le code PIN doit contenir au moins 6 caractères.",
           pinCreated: "PIN chiffré enregistré — exportez index.html pour le publier.",
-          httpsNeeded: "Ouvrez le site en HTTPS (GitHub Pages) pour activer SHA-256.",
+          httpsNeeded: "Ouvrez le site en HTTPS pour activer SHA-256.",
           admMgrHead: "Gérer et supprimer les fichiers / éléments", admMgrCountFmt: "Total : ",
           admMgrEmpty: "Aucun élément.", admMgrNote: "Cliquez deux fois sur « Supprimer » puis exportez index.html.",
           admContentHead: "Pack global & liens Telegram", admOptBulk: "Activer le bouton « Télécharger tout »",
@@ -1583,11 +1608,11 @@
           fbTestOk: "Connexion OK — Visites : {v} | Abonnés : {s} | En ligne : {o}",
           fbTestErr: "Échec (code {c}) — vérifiez l'URL (Données) et les Règles Firebase.",
           admSaveLocal: "Enregistrer l'aperçu", admExport: "Exporter index.html final", admReset: "Réinitialiser",
-          admExportNote: "Exportez index.html puis téléversez-le sur GitHub Pages.",
+          admExportNote: "Exportez index.html puis téléversez-le sur votre hébergement.",
           pinWrong: "Code PIN incorrect.", photoSaved: "Photo mise à jour.", photoDeleted: "Photo supprimée.",
           bgSaved: "Arrière-plan appliqué.", bgDeleted: "Arrière-plan supprimé.",
           storageFull: "Appliqué — exportez index.html pour sauvegarder.",
-          savedLocal: "Aperçu enregistré.", exportedMsg: "index.html exporté et prêt pour GitHub.",
+          savedLocal: "Aperçu enregistré.", exportedMsg: "index.html exporté avec succès.",
           itemSaved: "Élément enregistré.", itemDeleted: "Élément supprimé.",
           errNeedTitle: "Titre requis.", errNeedLinkOrFile: "Lien ou fichier requis.",
           modalAddTitle: "Ajouter un élément", modalEditTitle: "Modifier l'élément",
@@ -1614,8 +1639,12 @@
           btnPhotoAdd: "Change Photo", btnPhotoDel: "Remove",
           heroEyebrow: "Engineering Software & Technical Documentation",
           heroTitle: "Eng. Ahmed Zinnour — HVAC Software, Electrical Schematics & Courses",
-          heroBio: "Official portal for direct GitHub releases (CryoZin PRO, Capillary Tube Sizer Pro), technical training videos, NF C 15-100 & Siemens LOGO! electrical schematics, and PDF references.",
-          wa: "WhatsApp", tg: "Telegram", tgChannel: "Telegram Channel", tgGroup: "Telegram Group", fb: "Facebook", yt: "YouTube", gh: "GitHub", share: "Share",
+          heroBio: "Official portal for engineering software releases (CryoZin PRO, Capillary Tube Sizer Pro), technical training videos, NF C 15-100 & Siemens LOGO! electrical schematics, and PDF references.",
+          wa: "WhatsApp", tg: "Telegram", tgChannel: "Telegram Channel", tgGroup: "Telegram Group", fb: "Facebook", yt: "YouTube", share: "Share",
+          ghOpen: "Open GitHub",
+          admGhHead: "Private Developer GitHub (Hidden from Visitors)",
+          admGhLbl: "GitHub Profile URL (Available in Developer Settings only)",
+          admGhNote: "The GitHub icon and links are removed from the public portal and accessible only here after unlocking with your PIN.",
           stOnline: "Online Now", stVisits: "Portal Users", stSubs: "Subscribers", stItems: "Published Items",
           btnSub: "Subscribe", btnSubDone: "Subscribed", subThanks: "Subscription confirmed.",
           tabAll: "All", tabApps: "Engineering Apps", tabVideos: "Video Courses", tabSchem: "Schematics & PLC", tabBooks: "PDF Manuals",
@@ -1640,7 +1669,7 @@
           moralHead: "Rating & Feedback", moralPh: "Leave a short note...",
           sendWa: "Send via WhatsApp", sendTg: "Share via Telegram",
           footerTxt: "© 2026 Eng. Ahmed Zinnour — All Rights Reserved",
-          catLabel: { apps: "GitHub App", videos: "Video Course", schematics: "Schematic", books: "PDF Manual" },
+          catLabel: { apps: "Engineering App", videos: "Video Course", schematics: "Schematic", books: "PDF Manual" },
           editCard: "Edit", deleteCard: "Delete", confirmTap: "Confirm?",
           empty: "No matching records.", copied: "Copied.", thanks: "Thank you for your feedback.",
           needConfig: "Configure this link in Developer Settings first.",
@@ -1651,7 +1680,7 @@
           admPinSecNote: "Your PIN is stored as a SHA-256 hash and is never exposed in plaintext.",
           pinMinLen: "PIN must be at least 6 characters long.",
           pinCreated: "Encrypted PIN saved — export index.html to publish.",
-          httpsNeeded: "Please open the site via HTTPS (GitHub Pages) for SHA-256 hashing.",
+          httpsNeeded: "Please open the site via HTTPS for SHA-256 hashing.",
           admMgrHead: "Manage & Delete Published Items", admMgrCountFmt: "Total: ",
           admMgrEmpty: "No items in this category.", admMgrNote: "Click 'Delete' twice to confirm, then export index.html.",
           admContentHead: "Download All & Telegram Links", admOptBulk: "Enable 'Download All Files' for visitors",
@@ -1671,11 +1700,11 @@
           fbTestOk: "Connected — Visits: {v} | Subscribers: {s} | Online: {o}",
           fbTestErr: "Connection failed (code {c}) — verify URL and published Firebase Rules.",
           admSaveLocal: "Save Preview", admExport: "Export Final index.html", admReset: "Reset Defaults",
-          admExportNote: "Export index.html and upload it to GitHub Pages to publish all updates.",
+          admExportNote: "Export index.html and upload it to your hosting to publish all updates.",
           pinWrong: "Invalid PIN.", photoSaved: "Photo updated.", photoDeleted: "Photo removed.",
           bgSaved: "Background updated.", bgDeleted: "Background removed.",
           storageFull: "Applied in memory — export index.html to save.",
-          savedLocal: "Preview saved.", exportedMsg: "Exported index.html ready for GitHub.",
+          savedLocal: "Preview saved.", exportedMsg: "Exported index.html successfully.",
           itemSaved: "Item saved.", itemDeleted: "Item removed.",
           errNeedTitle: "Title is required.", errNeedLinkOrFile: "URL or file is required.",
           modalAddTitle: "Add New Item", modalEditTitle: "Edit Item",
@@ -1722,6 +1751,8 @@
         return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
       }
       function decodeWaNumber() { try { return atob(settings.waEncoded || "").replace(/\D/g, ""); } catch (_) { return ""; } }
+      function decodeGithubUrl() { try { return atob(settings.ghEncoded || "").trim(); } catch (_) { return ""; } }
+      function encodeGithubUrl(url) { try { return url ? btoa(String(url).trim()) : ""; } catch (_) { return ""; } }
       function openWhatsApp(text) {
         const num = decodeWaNumber();
         if (!num) { showToast(I18N[lang].needConfig, true); return; }
@@ -1780,9 +1811,9 @@
         setButtonWithIcon(document.getElementById("btnTgGroup"), "users", dict.tgGroup);
         setButtonWithIcon(document.getElementById("btnYt"), "play", dict.yt);
         setButtonWithIcon(document.getElementById("btnFb"), "globe", dict.fb);
-        setButtonWithIcon(document.getElementById("btnGh"), "code", dict.gh);
         setButtonWithIcon(document.getElementById("sharePageBtn"), "share", dict.share);
         setButtonWithIcon(document.getElementById("downloadAllBtn"), "download", dict.bulkBtn);
+        setButtonWithIcon(document.getElementById("admGhLinkBtn"), "github", dict.ghOpen);
 
         const setBox = (id, name) => { const el = document.getElementById(id); el.textContent = ""; el.appendChild(makeSvg(name, "ico-lg")); };
         setBox("icoOnline", "activity");
@@ -1891,7 +1922,7 @@
           ".btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:7px 13px;border-radius:6px;font-weight:600;font-size:13px;margin-inline-end:6px}" +
           ".btn.alt{background:#111722;border:1px solid #232f42}</style></head><body>" +
           "<h1>" + escHtml(I18N[lang].brandName) + " — " + escHtml(I18N[lang].bulkTitle) + "</h1>" +
-          "<p class='sub'>" + escHtml(new Date().toLocaleDateString()) + " • GitHub: " + escHtml(settings.githubProfile) + " • Telegram: " + escHtml(settings.telegramUrl) + "</p>" +
+          "<p class='sub'>" + escHtml(new Date().toLocaleDateString()) + " • Telegram: " + escHtml(settings.telegramUrl) + "</p>" +
           rowsHtml + "</body></html>";
 
         setTimeout(() => {
@@ -2231,7 +2262,6 @@
 
         document.getElementById("btnFb").href = safeUrl(settings.facebookUrl);
         document.getElementById("btnYt").href = safeUrl(settings.youtubeUrl);
-        document.getElementById("btnGh").href = safeUrl(settings.githubProfile);
 
         document.getElementById("gps").classList.toggle("hidden", !settings.showGps);
         document.getElementById("navGpsLink").classList.toggle("hidden", !settings.showGps);
@@ -2475,7 +2505,7 @@
 
         const defMap = {
           videos:     { ar: "مشاهدة الفيديو", fr: "Regarder la vidéo", en: "Watch Video" },
-          apps:       { ar: "تحميل من GitHub", fr: "Télécharger (GitHub)", en: "Download on GitHub" },
+          apps:       { ar: "تحميل التطبيق", fr: "Télécharger", en: "Download App" },
           schematics: { ar: "تحميل المخطط", fr: "Télécharger", en: "Download Schematic" },
           books:      { ar: "تحميل PDF", fr: "Télécharger PDF", en: "Download PDF" }
         };
@@ -2520,9 +2550,9 @@
       function updateLockViewLabels() {
         const dict = I18N[lang];
         const firstSetup = !settings.pinHash;
-        document.getElementById("admPinHeadEl").textContent  = firstSetup ? dict.admPinSetupHead : dict.admPinHead;
-        document.getElementById("admPinLblEl").textContent   = firstSetup ? dict.admPinSetupLbl  : dict.admPinLbl;
-        document.getElementById("unlockAdminBtn").textContent = firstSetup ? dict.admPinSetupBtn : dict.admUnlock;
+        document.getElementById("admPinHeadEl").textContent   = firstSetup ? dict.admPinSetupHead : dict.admPinHead;
+        document.getElementById("admPinLblEl").textContent    = firstSetup ? dict.admPinSetupLbl  : dict.admPinLbl;
+        document.getElementById("unlockAdminBtn").textContent = firstSetup ? dict.admPinSetupBtn  : dict.admUnlock;
       }
 
       function openAdminModal() {
@@ -2542,6 +2572,10 @@
       }
 
       function populateAdminFields() {
+        const ghUrl = decodeGithubUrl();
+        document.getElementById("admGithubUrl").value           = ghUrl;
+        document.getElementById("admGhLinkBtn").href            = ghUrl ? safeUrl(ghUrl) : "#";
+
         document.getElementById("admEnableDownloadAll").checked = Boolean(settings.enableDownloadAll);
         document.getElementById("admDownloadAllUrl").value      = settings.downloadAllPackUrl || "";
         document.getElementById("admTelegramUrl").value         = settings.telegramUrl || "";
@@ -2580,6 +2614,10 @@
 
       function readAdminFields() {
         const prevFb = settings.firebaseDbUrl;
+        const ghIn = document.getElementById("admGithubUrl").value.trim();
+        settings.ghEncoded = encodeGithubUrl(ghIn);
+        delete settings.githubProfile;
+
         settings.enableDownloadAll  = document.getElementById("admEnableDownloadAll").checked;
         settings.downloadAllPackUrl = document.getElementById("admDownloadAllUrl").value.trim();
         const tgIn = document.getElementById("admTelegramUrl").value.trim();
@@ -2641,6 +2679,7 @@
 
       function saveSettingsLocal(notify) {
         delete settings.pin;
+        delete settings.githubProfile;
         let ok = true;
         try { localStorage.setItem(CFG_KEY, JSON.stringify(settings)); } catch (_) { ok = false; }
         applySettingsToUI();
@@ -2660,6 +2699,7 @@
           if (!pinOk) return;
         }
         delete settings.pin;
+        delete settings.githubProfile;
         saveSettingsLocal(false); saveItemsLocal(); saveFeedbackLocal();
 
         const cfgEl = document.getElementById("app-config"), itemsEl = document.getElementById("app-items"), fbEl = document.getElementById("app-feedback");
@@ -2680,6 +2720,8 @@
         document.getElementById("fbTestStatus").classList.add("hidden");
         document.getElementById("admPin").value = "";
         document.getElementById("pinInput").value = "";
+        document.getElementById("admGithubUrl").value = "";
+        document.getElementById("admGhLinkBtn").href = "#";
         document.getElementById("itemsGrid").textContent = "";
         document.getElementById("admItemsManagerList").textContent = "";
         document.getElementById("feedbackList").textContent = "";
@@ -2695,6 +2737,7 @@
           document.getElementById("adminPanelView").classList.remove("hidden");
           document.getElementById("photoQuickBar").classList.remove("hidden");
           document.getElementById("adminRibbon").classList.remove("hidden");
+          populateAdminFields();
         }
         document.querySelectorAll("#catTabs .tab").forEach(t => t.classList.toggle("active", t.getAttribute("data-cat") === currentCat));
         renderBackgroundLayer(); renderAvatar(); buildStars(); renderItems(); renderAdminItemsList(); renderFeedbackList();
@@ -2743,6 +2786,17 @@
         });
         document.getElementById("admEnableDownloadAll").addEventListener("change", () => { readAdminFields(); saveSettingsLocal(false); });
         document.getElementById("testFirebaseBtn").addEventListener("click", testFirebaseConnection);
+
+        document.getElementById("admGithubUrl").addEventListener("input", () => {
+          const v = document.getElementById("admGithubUrl").value.trim();
+          document.getElementById("admGhLinkBtn").href = v ? safeUrl(v) : "#";
+        });
+        document.getElementById("admGhLinkBtn").addEventListener("click", (e) => {
+          if (!document.getElementById("admGithubUrl").value.trim()) {
+            e.preventDefault();
+            showToast(I18N[lang].needConfig, true);
+          }
+        });
 
         // Feedback buttons
         document.getElementById("fbPostBtn").addEventListener("click", () => {
@@ -2826,7 +2880,12 @@
         document.getElementById("ribbonAddItemBtn").addEventListener("click", () => openItemModal(null));
         document.getElementById("admOpenAddItemBtn").addEventListener("click", () => { document.getElementById("adminModal").classList.remove("open"); openItemModal(null); });
         document.getElementById("ribbonExportBtn").addEventListener("click", () => { exportPermanentHtml(); });
-        document.getElementById("ribbonLockBtn").addEventListener("click", () => { setAdminSession(false); applySettingsToUI(); renderItems(); renderFeedbackList(); });
+        document.getElementById("ribbonLockBtn").addEventListener("click", () => {
+          setAdminSession(false);
+          document.getElementById("admGithubUrl").value = "";
+          document.getElementById("admGhLinkBtn").href = "#";
+          applySettingsToUI(); renderItems(); renderFeedbackList();
+        });
 
         const itemModal = document.getElementById("itemModal");
         document.getElementById("closeItemModalBtn").addEventListener("click", () => itemModal.classList.remove("open"));
@@ -2887,7 +2946,7 @@
         });
         document.getElementById("admExportHtmlBtn").addEventListener("click", () => { exportPermanentHtml(); });
         document.getElementById("admResetBtn").addEventListener("click", () => {
-          ["az_portal_cfg_v10","az_portal_items_v10","az_portal_feedback_v10","az_portal_cfg_v9","az_portal_items_v9","az_portal_feedback_v9","az_portal_cfg_v8","az_portal_items_v8","az_portal_feedback_v8","az_portal_cfg_v7","az_portal_items_v7","az_portal_feedback_v7"].forEach(k => {
+          ["az_portal_cfg_v11","az_portal_items_v11","az_portal_feedback_v11","az_portal_cfg_v10","az_portal_items_v10","az_portal_feedback_v10","az_portal_cfg_v9","az_portal_items_v9","az_portal_feedback_v9","az_portal_cfg_v8","az_portal_items_v8","az_portal_feedback_v8","az_portal_cfg_v7","az_portal_items_v7","az_portal_feedback_v7"].forEach(k => {
             try { localStorage.removeItem(k); } catch (_) {}
           });
           settings = Object.assign({}, DEFAULT_SETTINGS);
