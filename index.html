@@ -496,6 +496,7 @@
   "showBea": true,
   "beaAccount": "00200016016100131368",
   "showCcpMsg": true,
+  "ccpAccount": "00799999000755662701",
   "showIntl": false,
   "intlDisplay": "paypal.me/REPLACE_LINK",
   "intlUrl": "https://paypal.me/REPLACE_LINK",
@@ -1001,13 +1002,10 @@
 
         <div class="info-box" id="ccpMsgRow">
           <div>
-            <div class="info-label" data-i18n="ccpReqTitle">الدعم عبر الحساب البريدي (CCP)</div>
-            <div class="msg-val" data-i18n="ccpReqText">من يحب يدعمني عن طريق CCP يرسل لي</div>
+            <div class="info-label" data-i18n="ccpLabel">الحساب البريدي الجزائري (CCP — RIP / BaridiMob)</div>
+            <div class="mono-val" id="ccpVal">00799999000755662701</div>
           </div>
-          <div class="inline-btns">
-            <button class="btn btn-sm btn-primary" id="ccpMsgWaBtn" type="button" data-i18n="wa">واتساب</button>
-            <a class="btn btn-sm" id="ccpMsgTgBtn" href="https://t.me/ahmed_aek_froid" target="_blank" rel="noopener noreferrer" data-i18n="tg">تيليغرام</a>
-          </div>
+          <button class="btn btn-sm" type="button" data-copy-target="ccpVal" data-i18n="copy">نسخ</button>
         </div>
 
         <div class="info-box hidden" id="intlRow">
@@ -1182,7 +1180,7 @@
             <label class="toggle-item"><input type="checkbox" id="admShowGps"><span data-i18n="admOptGps">الموقع الجغرافي GPS</span></label>
             <label class="toggle-item"><input type="checkbox" id="admShowSupport"><span data-i18n="admOptSup">قسم الدعم</span></label>
             <label class="toggle-item"><input type="checkbox" id="admShowBea"><span data-i18n="admOptBea">حساب بنك BEA</span></label>
-            <label class="toggle-item"><input type="checkbox" id="admShowCcpMsg"><span data-i18n="admOptCcpMsg">خانة طلب CCP</span></label>
+            <label class="toggle-item"><input type="checkbox" id="admShowCcpMsg"><span data-i18n="admOptCcpMsg">حساب البريد CCP (RIP)</span></label>
             <label class="toggle-item"><input type="checkbox" id="admShowIntl"><span data-i18n="admOptIntl">الدعم الدولي (PayPal)</span></label>
             <label class="toggle-item"><input type="checkbox" id="admShowMoral"><span data-i18n="admOptMoral">الدعم المعنوي</span></label>
           </div>
@@ -1193,6 +1191,7 @@
           <h4 data-i18n="admDataHead">البيانات الأساسية وإعدادات Firebase</h4>
           <div class="form-grid">
             <div class="field"><label data-i18n="admBeaLbl">حساب بنك BEA (RIB)</label><input type="text" id="admBea" dir="ltr"></div>
+            <div class="field"><label data-i18n="admCcpLbl">حساب البريد CCP (RIP)</label><input type="text" id="admCcp" dir="ltr"></div>
             <div class="field">
               <label data-i18n="admNewPinLbl">تغيير رمز المطور (مشفّر SHA-256)</label>
               <input type="password" id="admPin" dir="ltr" autocomplete="new-password" placeholder="اتركه فارغاً للإبقاء على الحالي">
@@ -1413,6 +1412,9 @@
       if (!settings.firebaseDbUrl && DEFAULT_SETTINGS.firebaseDbUrl) {
         settings.firebaseDbUrl = DEFAULT_SETTINGS.firebaseDbUrl;
       }
+      if (!settings.ccpAccount && DEFAULT_SETTINGS.ccpAccount) {
+        settings.ccpAccount = DEFAULT_SETTINGS.ccpAccount;
+      }
 
       let loadedIt  = loadJsonSafe(ITEMS_KEY, DEFAULT_ITEMS);
       let items     = Array.isArray(loadedIt) ? loadedIt : JSON.parse(JSON.stringify(DEFAULT_ITEMS));
@@ -1472,9 +1474,7 @@
           supTitle: "دعم المطور واستمرار التطبيقات",
           supSub: "يساهم دعمك في استمرار تطوير التطبيقات الهندسية وتحديث المكتبة التقنية وبقائها متاحة بشكل دائم.",
           beaLabel: "بنك الجزائر الخارجي (BEA — RIB)",
-          ccpReqTitle: "الدعم عبر الحساب البريدي (CCP)",
-          ccpReqText: "من يحب يدعمني عن طريق CCP يرسل لي",
-          ccpWaMsg: "السلام عليكم م. أحمد زينور، أرغب في دعمك عن طريق CCP.",
+          ccpLabel: "الحساب البريدي الجزائري (CCP — RIP / BaridiMob)",
           moralHead: "التقييم والدعم المعنوي", moralPh: "كلمة تشجيع أو ملاحظة...",
           sendWa: "إرسال عبر واتساب", sendTg: "مشاركة عبر تيليغرام",
           footerTxt: "© 2026 المهندس أحمد زينور (Eng. Ahmed Zinnour) — جميع الحقوق محفوظة",
@@ -1504,9 +1504,9 @@
           admSectionsHead: "الأقسام الظاهرة للزوار",
           admOptStats: "عدّاد المستخدمين والمشتركين", admOptFeedback: "التعليقات والإبلاغ عن الأخطاء",
           admOptGps: "الموقع الجغرافي GPS", admOptSup: "قسم الدعم",
-          admOptBea: "حساب بنك BEA", admOptCcpMsg: "خانة طلب CCP", admOptIntl: "الدعم الدولي (PayPal)", admOptMoral: "الدعم المعنوي",
+          admOptBea: "حساب بنك BEA", admOptCcpMsg: "حساب البريد CCP (RIP)", admOptIntl: "الدعم الدولي (PayPal)", admOptMoral: "الدعم المعنوي",
           admDataHead: "البيانات الأساسية وإعدادات Firebase",
-          admBeaLbl: "حساب بنك BEA (RIB)", admNewPinLbl: "تغيير رمز المطور (مشفّر SHA-256)",
+          admBeaLbl: "حساب بنك BEA (RIB)", admCcpLbl: "حساب البريد CCP (RIP)", admNewPinLbl: "تغيير رمز المطور (مشفّر SHA-256)",
           admPinPh: "اتركه فارغاً للإبقاء على الحالي",
           admBaseVisitsLbl: "المستخدمون الأساسي", admBaseSubsLbl: "المشتركون الأساسي",
           admFbLbl: "رابط قاعدة بيانات Firebase RTDB URL", btnTestFb: "فحص اتصال Firebase",
@@ -1572,8 +1572,7 @@
           supTitle: "Soutenir le développement",
           supSub: "Votre soutien permet de maintenir les applications à jour et accessibles en permanence.",
           beaLabel: "Banque Extérieure d'Algérie (BEA — RIB)",
-          ccpReqTitle: "Soutien via CCP", ccpReqText: "Si vous souhaitez me soutenir via CCP, envoyez-moi un message",
-          ccpWaMsg: "Bonjour Ing. Ahmed Zinnour, je souhaite vous soutenir via CCP.",
+          ccpLabel: "Compte Postal Algérie (CCP — RIP / BaridiMob)",
           moralHead: "Évaluation et encouragement", moralPh: "Laissez un message d'encouragement...",
           sendWa: "Envoyer via WhatsApp", sendTg: "Partager via Telegram",
           footerTxt: "© 2026 Ing. Ahmed Zinnour — Tous droits réservés",
@@ -1598,8 +1597,8 @@
           admOverlayLbl: "Opacité", admBlurLbl: "Flou (Blur)", admBgFitLbl: "Ajustement",
           admSectionsHead: "Sections visibles",
           admOptStats: "Compteur utilisateurs", admOptFeedback: "Commentaires & bugs",
-          admOptGps: "GPS", admOptSup: "Soutien", admOptBea: "Compte BEA", admOptCcpMsg: "Demande CCP", admOptIntl: "PayPal / Intl", admOptMoral: "Soutien moral",
-          admDataHead: "Données & Firebase", admBeaLbl: "Compte BEA (RIB)", admNewPinLbl: "Changer le code PIN (SHA-256)",
+          admOptGps: "GPS", admOptSup: "Soutien", admOptBea: "Compte BEA", admOptCcpMsg: "Compte CCP (RIP)", admOptIntl: "PayPal / Intl", admOptMoral: "Soutien moral",
+          admDataHead: "Données & Firebase", admBeaLbl: "Compte BEA (RIB)", admCcpLbl: "Compte CCP (RIP)", admNewPinLbl: "Changer le code PIN (SHA-256)",
           admPinPh: "Laisser vide pour conserver l'actuel",
           admBaseVisitsLbl: "Visiteurs initiaux", admBaseSubsLbl: "Abonnés initiaux",
           admFbLbl: "Firebase RTDB URL", btnTestFb: "Tester Firebase",
@@ -1664,8 +1663,7 @@
           supTitle: "Support Engineering Development",
           supSub: "Your support helps keep these applications maintained, updated, and permanently online.",
           beaLabel: "External Bank of Algeria (BEA — RIB)",
-          ccpReqTitle: "Support via CCP", ccpReqText: "If you would like to support me via CCP, please send me a message",
-          ccpWaMsg: "Hello Eng. Ahmed Zinnour, I would like to support you via CCP.",
+          ccpLabel: "Algeria Post Account (CCP — RIP / BaridiMob)",
           moralHead: "Rating & Feedback", moralPh: "Leave a short note...",
           sendWa: "Send via WhatsApp", sendTg: "Share via Telegram",
           footerTxt: "© 2026 Eng. Ahmed Zinnour — All Rights Reserved",
@@ -1690,8 +1688,8 @@
           admOverlayLbl: "Overlay Opacity", admBlurLbl: "Blur", admBgFitLbl: "Image Fit",
           admSectionsHead: "Visible Sections",
           admOptStats: "Metrics Strip", admOptFeedback: "Issue Tracker & Feedback",
-          admOptGps: "GPS Location", admOptSup: "Support Section", admOptBea: "BEA Account", admOptCcpMsg: "CCP Request Box", admOptIntl: "International Support", admOptMoral: "Moral Support",
-          admDataHead: "Core Data & Firebase", admBeaLbl: "BEA Account (RIB)", admNewPinLbl: "Change PIN (SHA-256 hashed)",
+          admOptGps: "GPS Location", admOptSup: "Support Section", admOptBea: "BEA Account", admOptCcpMsg: "CCP Account (RIP)", admOptIntl: "International Support", admOptMoral: "Moral Support",
+          admDataHead: "Core Data & Firebase", admBeaLbl: "BEA Account (RIB)", admCcpLbl: "CCP Account (RIP)", admNewPinLbl: "Change PIN (SHA-256 hashed)",
           admPinPh: "Leave blank to keep current PIN",
           admBaseVisitsLbl: "Base Users", admBaseSubsLbl: "Base Subscribers",
           admFbLbl: "Firebase RTDB URL", btnTestFb: "Test Firebase",
@@ -2250,7 +2248,6 @@
 
         const tgHref = safeUrl(settings.telegramUrl);
         document.getElementById("btnTg").href = tgHref;
-        document.getElementById("ccpMsgTgBtn").href = tgHref;
         document.getElementById("testTelegramBtn").href = tgHref;
 
         const tgGrpBtn = document.getElementById("btnTgGroup");
@@ -2280,6 +2277,7 @@
         document.getElementById("appleMapsBtn").href  = safeUrl("https://maps.apple.com/?ll=" + lat + "," + lng);
 
         document.getElementById("beaVal").textContent = settings.beaAccount;
+        document.getElementById("ccpVal").textContent = settings.ccpAccount || "00799999000755662701";
         document.getElementById("intlVal").textContent = settings.intlDisplay || settings.intlUrl;
         document.getElementById("intlPayBtn").href = isPlaceholder(settings.intlUrl) ? "#" : safeUrl(settings.intlUrl);
 
@@ -2601,6 +2599,7 @@
         document.getElementById("admShowMoral").checked    = Boolean(settings.showMoral);
 
         document.getElementById("admBea").value        = settings.beaAccount;
+        document.getElementById("admCcp").value        = settings.ccpAccount || "00799999000755662701";
         document.getElementById("admPin").value        = "";
         document.getElementById("admLat").value        = settings.gpsLat;
         document.getElementById("admLng").value        = settings.gpsLng;
@@ -2642,6 +2641,7 @@
         settings.showMoral    = document.getElementById("admShowMoral").checked;
 
         settings.beaAccount      = document.getElementById("admBea").value.trim() || settings.beaAccount;
+        settings.ccpAccount      = document.getElementById("admCcp").value.trim() || settings.ccpAccount;
         settings.baseVisits      = Math.max(0, parseInt(document.getElementById("admBaseVisits").value, 10) || 0);
         settings.baseSubscribers = Math.max(0, parseInt(document.getElementById("admBaseSubs").value, 10) || 0);
         settings.firebaseDbUrl   = document.getElementById("admFbUrl").value.trim().replace(/\/+$/, "");
@@ -2818,7 +2818,6 @@
 
         document.getElementById("subscribeBtn").addEventListener("click", handleSubscribeClick);
         document.getElementById("btnWa").addEventListener("click", () => openWhatsApp(""));
-        document.getElementById("ccpMsgWaBtn").addEventListener("click", () => openWhatsApp(I18N[lang].ccpWaMsg));
 
         document.querySelectorAll("#catTabs .tab").forEach(tab => {
           tab.addEventListener("click", () => {
